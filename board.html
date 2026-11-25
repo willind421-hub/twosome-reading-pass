@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어디까지 먹었더라. — 투썸플레이스 × 비밀 소설 온라인 웹 4화면</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=Jost:wght@400;500;600&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Studio Review Bar -->
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <h1>온라인 미디어 웹 4화면 — Figma 별표 4종 통합 시안</h1>
+      <span class="tag">MOBILE 390×844 · 4-COL GRID (M24 / G16) · 주문 전(01~03) → 주문 후(04)</span>
+    </div>
+    <div class="studio-controls">
+      <div class="studio-tabs" role="tablist" aria-label="보기 모드">
+        <button type="button" class="studio-btn active" data-view="board">4화면 전체 보기</button>
+        <button type="button" class="studio-btn" data-view="single">모바일 체험 (1→4)</button>
+        <button type="button" class="studio-btn" data-view="bridge">매체 연결 비교</button>
+      </div>
+      <button type="button" id="toggle-grid-btn" class="studio-btn studio-toggle">4단 그리드</button>
+    </div>
+  </header>
+
+  <main class="studio-stage">
+    <section class="stage-intro">
+      <p>
+        <strong>Figma 별표 4화면 기반 흐름:</strong>
+        ① <strong>어디까지 먹었더라.</strong>(포스터 A 진입) → ② <strong>지금, 어떤 장면으로 열차를 출발할까요?</strong>(포스터 B 5종 케이크 선택) → ③ <strong>결제 연결 · 탑승권 예고</strong>(주문 전 · 카카오페이/토스페이 외부 결제 넘기기) → ④ <strong>주문이 접수되었어요.</strong>(주문 후 · 주문번호 028 티켓과 매장 픽업 안내). 소설 제목과 발췌문은 수령 전까지 비공개다.
+      </p>
+      <div class="stage-legend">
+        <span><i class="swatch" style="background:#E1DEDA"></i>페이퍼 #E1DEDA</span>
+        <span><i class="swatch" style="background:#0B0D12"></i>스포트라이트 블랙 #0B0D12</span>
+        <span><i class="swatch" style="background:#171D28"></i>탑승권 뒷면 네이비 #171D28</span>
+        <span><i class="swatch" style="background:#8F1D2C"></i>리본·시그널 #8F1D2C</span>
+      </div>
+    </section>
+
+    <!-- Step Switcher for Single Phone Mode -->
+    <nav class="single-nav" aria-label="화면 이동">
+      <button type="button" class="studio-btn active" data-step-tab="1">01 어디까지 먹었더라</button>
+      <button type="button" class="studio-btn" data-step-tab="2">02 장면 · 케이크 선택</button>
+      <button type="button" class="studio-btn" data-step-tab="3">03 간편결제 연결 (주문 전)</button>
+      <button type="button" class="studio-btn" data-step-tab="4">04 주문 접수 (주문 후)</button>
+    </nav>
+
+    <!-- 4 MOBILE SCREENS -->
+    <section class="screens-grid" aria-label="모바일 화면 4장">
+
+      <!-- =========================================
+           SCREEN 01 — ★1 어디까지 먹었더라. (포스터 A 진입)
+           ========================================= -->
+      <article class="screen-column is-active" id="col-screen-1">
+        <div class="screen-meta">
+          <div>
+            <span class="num">01</span>
+            <span class="label">어디까지 먹었더라.</span>
+          </div>
+          <span class="phase-badge phase-before">주문 전 · 진입</span>
+        </div>
+
+        <div class="phone-frame screen-intro" id="screen-1">
+          <div class="paper-grain" aria-hidden="true"></div>
+          <div class="grid-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <div class="status-bar">
+            <span>09:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.7" y="0.7" width="18.6" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14.2" height="5.8" rx="1" fill="currentColor"/><rect x="20.4" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="top-nav">
+            <div class="nav-brand">
+              <span class="nav-brand-word">TWOSOME PLACE</span>
+              <span class="nav-brand-bar"></span>
+            </div>
+            <div class="step-pill">
+              <span class="step-dot"></span>
+              <span>01 / 04</span>
+            </div>
+          </div>
+
+          <!-- Centered Crepe Cake (Poster A Think Small layout) + subtle orbital cue -->
+          <div class="intro-stage">
+            <svg class="intro-orbit-subtle" viewBox="0 0 342 236" fill="none" aria-hidden="true">
+              <circle cx="171" cy="120" r="108" stroke="rgba(23, 26, 33, 0.08)" stroke-width="1" stroke-dasharray="3 5" />
+              <circle cx="256" cy="54" r="4" fill="#8F1D2C" opacity="0.85" />
+            </svg>
+            <img class="intro-crepe-centered" src="assets/poster-a-crepe.png" alt="책갈피 리본이 끼워진 크레이프 케이크" />
+          </div>
+
+          <!-- Centered Poster A Title Block -->
+          <div class="intro-title-block">
+            <h2 class="intro-headline-star1">어디까지 먹었더라.</h2>
+            <div class="intro-italic-star1">Where did I leave off?</div>
+            <p class="intro-sub-star1">투썸에서 메뉴와 함께, 열차에서 읽을 소설 한 장.</p>
+          </div>
+
+          <!-- THREE STEPS Editorial Vertical List -->
+          <div class="three-steps">
+            <span class="three-steps-kicker">THREE STEPS</span>
+            <div class="three-steps-list">
+              <div class="three-step-row">
+                <span class="three-step-num">01</span>
+                <div class="three-step-body">
+                  <strong>조각을 고릅니다</strong>
+                  <p>이 화면에서 바로. 앱 설치도 로그인도 없습니다.</p>
+                </div>
+              </div>
+              <div class="three-step-row">
+                <span class="three-step-num">02</span>
+                <div class="three-step-body">
+                  <strong>결제는 넘겨서 합니다</strong>
+                  <p>카카오페이나 토스페이로 이어집니다.</p>
+                </div>
+              </div>
+              <div class="three-step-row">
+                <span class="three-step-num">03</span>
+                <div class="three-step-body">
+                  <strong>투썸에서 받습니다</strong>
+                  <p>메뉴와 함께 소설 한 장이 나옵니다.<br />어떤 소설인지는 받을 때 알려 드려요.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-footer-light">
+            <button type="button" class="btn-primary-dark" id="s1-cta">
+              <span>조각 고르러 가기</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="route-inline-btn" id="s1-route-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span>매장 가는 길 먼저 보기</span>
+            </button>
+          </div>
+
+          <!-- Route Preview Sheet -->
+          <div class="sheet-backdrop" id="route-sheet">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <h4>매장 위치 안내 (예시)</h4>
+              <p>실제 역·지점 동선은 현장 확인 후 반영됩니다. 출발 전광판 우측 통로로 약 2분 이동하면 투썸플레이스 역사점 픽업대에 도착합니다.</p>
+              <div class="sheet-order-box">
+                <div><span>픽업 장소</span><strong>투썸플레이스 역사점</strong></div>
+                <div><span>위치 기준</span><strong>대합실 층 · 출발 전광판 옆</strong></div>
+                <div><span>예상 도보</span><strong>약 2분 (예시 기준)</strong></div>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="sheet-close-btn" data-close-sheet>닫기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================
+           SCREEN 02 — ★2 지금, 어떤 장면으로 열차를 출발할까요?
+           ========================================= -->
+      <article class="screen-column" id="col-screen-2">
+        <div class="screen-meta">
+          <div>
+            <span class="num">02</span>
+            <span class="label">장면 · 케이크 선택</span>
+          </div>
+          <span class="phase-badge phase-before">주문 전 · 선택</span>
+        </div>
+
+        <div class="phone-frame screen-select" id="screen-2">
+          <div class="grid-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <div class="status-bar">
+            <span>09:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.7" y="0.7" width="18.6" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14.2" height="5.8" rx="1" fill="currentColor"/><rect x="20.4" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="top-nav">
+            <button type="button" class="nav-back" id="s2-back">
+              <span class="nav-back-arrow">←</span>
+              <span class="nav-back-label">ONE SLICE. ONE SCENE.</span>
+            </button>
+            <div class="step-pill" style="color:#9A968F;">
+              <span class="step-dot" style="background:#D45A6B;"></span>
+              <span>02 / 04</span>
+            </div>
+          </div>
+
+          <div class="select-header">
+            <div class="signal-badge-row">
+              <span class="signal-label">SIGNAL SELECTION</span>
+              <svg width="46" height="10" viewBox="0 0 46 10" fill="none" aria-hidden="true">
+                <path d="M0 5 L14 5 L17 2 L20 8 L23 1 L26 9 L29 4 L32 6 L34 5 L46 5" stroke="#D45A6B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="select-title">지금, 어떤 장면으로<br />열차를 출발할까요?</h2>
+            <p class="select-sub">케이크마다 다른 장면의 독서 탑승권이 함께 나옵니다.</p>
+          </div>
+
+          <!-- Poster B 5-Cake Bookshelf Visual Selector -->
+          <div class="bookshelf-stage">
+            <img class="bookshelf-img" src="assets/poster-b-bookshelf.png" alt="책장처럼 꽂힌 5종 케이크와 리본 책갈피" />
+            <div class="bookshelf-slots" id="bookshelf-slots"></div>
+          </div>
+
+          <!-- 5 Cake x Scene Cards -->
+          <div class="cake-list" id="cake-list"></div>
+
+          <!-- Sticky Selection Footer -->
+          <div class="select-footer">
+            <div class="select-summary">
+              <span class="s-code" id="s2-selected-code">SIGNAL 01 · 벨지안 가나슈 초콜릿</span>
+              <span class="s-price" id="s2-selected-price">6,700원</span>
+            </div>
+            <button type="button" class="btn-primary-crimson" id="s2-cta">
+              <span>결제 수단 선택</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================
+           SCREEN 03 — ★3 결제 카카오페이/토스페이 (주문 전 화면)
+           ========================================= -->
+      <article class="screen-column" id="col-screen-3">
+        <div class="screen-meta">
+          <div>
+            <span class="num">03</span>
+            <span class="label">간편결제 연결 · 탑승권</span>
+          </div>
+          <span class="phase-badge phase-before">주문 전 화면</span>
+        </div>
+
+        <div class="phone-frame screen-pay" id="screen-3">
+          <div class="paper-grain" aria-hidden="true"></div>
+          <div class="grid-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <div class="status-bar">
+            <span>09:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.7" y="0.7" width="18.6" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14.2" height="5.8" rx="1" fill="currentColor"/><rect x="20.4" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="top-nav">
+            <button type="button" class="nav-back" id="s3-back">
+              <span class="nav-back-arrow">←</span>
+              <span class="nav-back-label">BOARDING &amp; PAY</span>
+            </button>
+            <div class="step-pill">
+              <span class="step-dot"></span>
+              <span>03 / 04</span>
+            </div>
+          </div>
+
+          <div class="pay-header">
+            <h2 class="pay-title">결제만 넘기면,<br />탑승권이 함께 준비됩니다.</h2>
+          </div>
+
+          <!-- B Reading Boarding Pass Sealed Preview -->
+          <div class="ticket-wrap">
+            <div class="boarding-ticket" aria-label="매장에서 수령할 독서 탑승권 봉인 미리보기">
+              <span class="ticket-notch-left" aria-hidden="true"></span>
+              <span class="ticket-notch-right" aria-hidden="true"></span>
+              <span class="ticket-perf-top" aria-hidden="true"></span>
+              <span class="ticket-perf-bottom" aria-hidden="true"></span>
+
+              <div class="ticket-main">
+                <svg class="ticket-planet-svg" viewBox="0 0 154 158" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="planetGrad" cx="35%" cy="35%" r="70%">
+                      <stop offset="0%" stop-color="#2A3241" />
+                      <stop offset="55%" stop-color="#191F29" />
+                      <stop offset="100%" stop-color="#10141C" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="136" cy="96" r="88" fill="url(#planetGrad)" />
+                  <circle cx="136" cy="96" r="88" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <path d="M18 156 C42 96, 86 52, 154 28" stroke="rgba(236, 233, 226, 0.72)" stroke-width="1" />
+                  <circle cx="122" cy="43" r="6" fill="#8F1D2C" />
+                </svg>
+
+                <div class="ticket-top-meta">
+                  <span class="ticket-twosome">TWOSOME PLACE</span>
+                  <div class="ticket-bar"></div>
+                  <span class="ticket-sealed-meta">SECRET CHAPTER · SEALED</span>
+                </div>
+
+                <div class="ticket-title-sealed">
+                  <span class="sealed-pill">수령 시 제목 공개</span>
+                  <span class="sealed-sub">메뉴와 함께 실물 1장 발급</span>
+                </div>
+
+                <div class="ticket-signal-row">
+                  <span class="ticket-signal-code" id="ticket-signal-code">SIGNAL 01</span>
+                  <svg class="ticket-wave-svg" viewBox="0 0 118 14" fill="none" aria-hidden="true">
+                    <path d="M0 7 L34 7 L38 4 L41 10 L44 2 L47 12 L50 5 L53 9 L56 7 L118 7" stroke="#8F1D2C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="ticket-stub">
+                <div class="stub-title">독서<br />탑승권</div>
+                <div class="stub-bar"></div>
+                <div class="stub-kind">기념용</div>
+                <div class="stub-micro">ONE SLICE<br />ONE SCENE</div>
+              </div>
+            </div>
+
+            <div class="ticket-caption">
+              <span>선택 메뉴 · <strong id="ticket-selected-menu">벨지안 가나슈 초콜릿</strong> (1조각)</span>
+              <span>탑승권 동봉</span>
+            </div>
+          </div>
+
+          <!-- External Payment Method Selector (KakaoPay / TossPay) -->
+          <div class="pay-card">
+            <div class="pay-card-head">
+              <h3>결제 수단</h3>
+              <span class="ext-badge">외부 앱 결제 연결</span>
+            </div>
+            <p class="pay-card-note">웹 자체 결제 없이 선택한 간편결제 앱으로 주문을 넘깁니다.</p>
+
+            <div class="pay-methods" role="radiogroup" aria-label="간편결제 수단 선택">
+              <button type="button" class="pay-option is-selected" data-method="kakao">
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-brand-pill pill-kakao">
+                  <svg width="13" height="12" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+                    <path d="M12 1C5.92 1 1 4.92 1 9.75c0 3.11 2.05 5.84 5.14 7.38l-1.3 4.78a.45.45 0 0 0 .68.5l5.55-3.68c.3.03.61.04.93.04 6.08 0 11-3.92 11-8.75S18.08 1 12 1Z" fill="#191919"/>
+                  </svg>
+                  pay
+                </span>
+                <span class="pay-opt-text">
+                  <span class="pay-opt-name">카카오페이</span>
+                  <span class="pay-opt-desc">카카오페이 앱으로 결제 넘기기</span>
+                </span>
+                <span class="pay-opt-ext" aria-hidden="true">↗</span>
+              </button>
+
+              <button type="button" class="pay-option" data-method="toss">
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-brand-pill pill-toss">toss pay</span>
+                <span class="pay-opt-text">
+                  <span class="pay-opt-name">토스페이</span>
+                  <span class="pay-opt-desc">토스 앱으로 결제 넘기기</span>
+                </span>
+                <span class="pay-opt-ext" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="pay-total-row">
+              <span class="pay-total-label">총 결제 금액 (탑승권 무료 동봉)</span>
+              <span class="pay-total-val" id="pay-total-amount">6,700원</span>
+            </div>
+          </div>
+
+          <!-- Pickup & Location Bar -->
+          <div class="pickup-bar">
+            <div class="pickup-row">
+              <span class="pickup-tag">수령</span>
+              <span>결제 후 픽업대에서 메뉴와 실물 <strong>독서 탑승권</strong> 수령</span>
+            </div>
+            <div class="pickup-row">
+              <span class="pickup-tag">위치</span>
+              <span>대합실 층 · 출발 전광판 옆 투썸플레이스 (예시)</span>
+            </div>
+          </div>
+
+          <!-- Dynamic External Payment Handoff CTA -->
+          <div class="pay-footer">
+            <button type="button" class="btn-pay-cta is-kakao" id="pay-cta-btn">
+              <span>카카오페이로 6,700원 결제 연결</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <div class="footer-micro">선택한 간편결제 앱으로 이동합니다 · 수업용 시안</div>
+          </div>
+
+          <!-- Simulated External Payment Handoff Sheet -->
+          <div class="sheet-backdrop" id="pay-sheet">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <h4 id="pay-sheet-title">카카오페이로 결제를 넘깁니다</h4>
+              <p id="pay-sheet-desc"></p>
+              <div class="sheet-order-box" id="pay-sheet-details"></div>
+              <div class="sheet-actions">
+                <button type="button" class="sheet-close-btn" data-close-sheet>돌아가기</button>
+                <button type="button" class="sheet-confirm-btn" id="pay-complete-demo-btn">결제 완료 후 주문 접수 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================
+           SCREEN 04 — ★4 주문이 접수되었어요. (주문 후 화면)
+           ========================================= -->
+      <article class="screen-column" id="col-screen-4">
+        <div class="screen-meta">
+          <div>
+            <span class="num">04</span>
+            <span class="label">주문이 접수되었어요.</span>
+          </div>
+          <span class="phase-badge phase-after">주문 후 화면</span>
+        </div>
+
+        <div class="phone-frame screen-confirmed" id="screen-4">
+          <div class="grid-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+          <!-- Subtle deep-space planet & orbit motif (connects to B ticket back) -->
+          <svg class="confirmed-bg-svg" viewBox="0 0 390 844" fill="none" aria-hidden="true">
+            <circle cx="350" cy="140" r="145" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+            <path d="M-20 710 C95 620, 230 570, 410 545" stroke="rgba(244,241,234,0.06)" stroke-width="1" />
+          </svg>
+
+          <div class="status-bar">
+            <span>09:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.7" y="0.7" width="18.6" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14.2" height="5.8" rx="1" fill="currentColor"/><rect x="20.4" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="top-nav">
+            <button type="button" class="nav-back" id="s4-back">
+              <span class="nav-back-arrow">←</span>
+              <span class="nav-back-label">TWOSOME PLACE</span>
+            </button>
+            <div class="step-pill" style="color:#9DA4B4;">
+              <span class="step-dot" style="background:#D45A6B;"></span>
+              <span>04 / 04</span>
+            </div>
+          </div>
+
+          <div class="confirmed-header">
+            <div class="confirmed-eyebrow-row">
+              <span class="confirmed-eyebrow">04 — PICKUP</span>
+              <svg width="52" height="10" viewBox="0 0 52 10" fill="none" aria-hidden="true">
+                <path d="M0 5 L16 5 L19 2 L22 8 L25 1 L28 9 L31 4 L34 6 L36 5 L52 5" stroke="#D45A6B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="confirmed-title">주문이 접수되었어요.</h2>
+            <p class="confirmed-sub">이제 투썸에서 한 조각과<br />독서 탑승권을 함께 받아요.</p>
+          </div>
+
+          <!-- White Notched Order Number Ticket (matches Star 4!) -->
+          <div class="order-ticket-wrap">
+            <div class="order-ticket" aria-label="주문 접수 번호 티켓">
+              <div class="order-ticket-top">
+                <div>
+                  <span class="order-num-label">주문번호</span>
+                  <div class="order-num-value" id="s4-order-number">028</div>
+                  <span class="order-num-hint">픽업할 때 이 주문번호를 보여주세요.</span>
+                </div>
+                <div class="order-status-col">
+                  <span class="paid-badge">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    결제 완료
+                  </span>
+                  <span class="order-menu-summary" id="s4-menu-summary">벨지안 가나슈 1개</span>
+                  <span class="order-ticket-pass">독서 탑승권 1매 포함</span>
+                </div>
+              </div>
+
+              <div class="order-ticket-divider" aria-hidden="true">
+                <div class="order-ticket-dash"></div>
+              </div>
+
+              <div class="order-ticket-bottom">
+                <div class="order-meta-col">
+                  <span class="order-meta-label">결제 금액</span>
+                  <span class="order-meta-val" id="s4-paid-amount">6,700원</span>
+                </div>
+                <div class="order-meta-col right">
+                  <span class="order-meta-label">결제 수단</span>
+                  <span class="order-meta-val sans" id="s4-pay-method">카카오페이</span>
+                </div>
+              </div>
+
+              <div class="order-ticket-signal">
+                <span class="sig-txt" id="s4-signal-code">SIGNAL 01 · SEALED</span>
+                <svg width="96" height="12" viewBox="0 0 96 12" fill="none" aria-hidden="true">
+                  <path d="M0 6 L28 6 L31 3 L34 9 L37 1.5 L40 10.5 L43 4.5 L46 7.5 L49 6 L96 6" stroke="#8F1D2C" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pickup Location Dark Card -->
+          <div class="pickup-dark-card">
+            <span class="pickup-dark-eyebrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              픽업 장소
+            </span>
+            <div class="pickup-dark-name">투썸플레이스 역사점</div>
+            <div class="pickup-dark-sub">대합실 층 · 출발 전광판 옆 (예시 · 도보 2분)</div>
+          </div>
+
+          <!-- Mystery Teaser Copy -->
+          <p class="confirmed-teaser">
+            어떤 이야기인지는,<br />독서 탑승권을 받을 때 알려 드릴게요.
+          </p>
+
+          <!-- Footer Actions -->
+          <div class="confirmed-footer">
+            <button type="button" class="btn-primary-paper" id="s4-route-btn">
+              <span>매장 길찾기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </button>
+            <button type="button" class="save-receipt-btn" id="s4-save-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>
+              </svg>
+              <span>주문 내역 저장</span>
+            </button>
+          </div>
+
+          <!-- Toast & Route Sheet for Screen 4 -->
+          <div class="in-phone-toast" id="s4-toast" role="status" aria-live="polite"></div>
+
+          <div class="sheet-backdrop" id="s4-route-sheet">
+            <div class="sheet-panel">
+              <div class="sheet-handle"></div>
+              <h4>투썸플레이스 역사점 가는 길 (예시)</h4>
+              <p>출발 전광판을 바라본 상태에서 오른쪽 에스컬레이터 방면 통로로 직진하면 약 2분 거리에 픽업대가 있습니다. 주문번호 028을 말씀해 주세요.</p>
+              <div class="sheet-order-box">
+                <div><span>매장명</span><strong>투썸플레이스 역사점 (예시)</strong></div>
+                <div><span>픽업 번호</span><strong>028</strong></div>
+                <div><span>수령 물품</span><strong>선택 케이크 1조각 + 독서 탑승권</strong></div>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="sheet-close-btn" data-close-sheet>닫기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================
+         BRIDGE COMPARISON VIEW (Poster -> 4-Screen Web -> Physical Ticket)
+         ========================================= -->
+    <section class="bridge-view" aria-label="포스터, 온라인 웹, 피지컬 미디어 연결 비교">
+      <div class="bridge-strip">
+        <div class="bridge-col">
+          <span class="bridge-col-title">01 POSTER (Figma 시안)</span>
+          <div class="bridge-posters">
+            <img src="assets/poster-a-ref.png" alt="포스터 A Think Small 폰트" />
+            <img src="assets/poster-b-ref.png" alt="포스터 B Absolut 폰트" />
+          </div>
+          <p class="bridge-col-sub">웜 페이퍼(#E1DEDA)·크레이프 책갈피 + 딥 블랙 스포트라이트·5종 케이크 책장. 제목 비공개.</p>
+        </div>
+
+        <div class="bridge-arrow">→</div>
+
+        <div class="bridge-col">
+          <span class="bridge-col-title">02 ONLINE WEB (별표 4화면 통합 흐름)</span>
+          <div class="bridge-web-minis">
+            <div class="bridge-web-card">
+              <h4>★1 어디까지 먹었더라. (진입)</h4>
+              <p>포스터 A의 웜 페이퍼·중앙 크레이프·명조 카피와 3단계 안내(THREE STEPS)를 그대로 이어받아 무설치 진입을 돕는다.</p>
+            </div>
+            <div class="bridge-web-card">
+              <h4>★2 어떤 장면으로 출발할까요? (선택)</h4>
+              <p>포스터 B의 딥 블랙 5종 케이크 책장을 인터랙티브 선택기로 전환. 각 조각에 SIGNAL 01~05를 부여해 장면을 고른다.</p>
+            </div>
+            <div class="bridge-web-card">
+              <h4>★3 간편결제 연결 (주문 전)</h4>
+              <p>실물 B 독서 탑승권 봉인 미리보기(제목 수령 시 공개)를 보여주고, 카카오페이·토스페이로 결제만 외부 앱으로 넘긴다.</p>
+            </div>
+            <div class="bridge-web-card">
+              <h4>★4 주문이 접수되었어요. (주문 후)</h4>
+              <p>탑승권 뒷면의 다크 네이비 톤 위에 절취선 주문번호 티켓(028)과 픽업 매장 길찾기를 제공해 매장 방문으로 연결한다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bridge-arrow">→</div>
+
+        <div class="bridge-col bridge-ticket">
+          <span class="bridge-col-title">03 PHYSICAL (B 독서 탑승권)</span>
+          <img src="assets/ticket-b-ref.png" alt="B 독서 탑승권 에이크론 시안" />
+          <p class="bridge-col-sub">매장 수령 순간 《프로젝트 헤일메리》 제목 첫 공개 + 뒷면 발췌문·이어 읽기 QR로 열차 독서 시작.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
