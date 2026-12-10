@@ -1,6 +1,12 @@
-# One Slice, One Scene — Mobile Web UI Prototype
+# 《프로젝트 헤일메리》 × 투썸플레이스 — 디지털 프로덕트
 
-Interactive mobile web prototype for a university media design project (non-commercial, simulated payment handoff).
+미디어디자인 수업용 가상 협업 시안입니다. 역 포스터의 QR로 들어오는 모바일 웹 4화면입니다.
 
-- Live app: https://willind421-hub.github.io/twosome-reading-pass/
-- 4-screen board: https://willind421-hub.github.io/twosome-reading-pass/board.html
+1. 케이크 선택 — 블루베리 은하수 · 오렌지 꼬리 · 크레이터 케이크 · 블랙홀
+2. 주문 · 결제 — 카카오페이 · 토스페이 · 카드 (시연, 실제 결제 없음)
+3. 디지털 탑승권 — 픽업 번호, 헤일메리 책갈피 1장 포함
+4. 매장 길 안내 — 투썸플레이스 역사점까지 도보 2분
+
+가격·픽업 번호·매장 이름은 시연값입니다. 11월 25일 판은 `v1-1125/`에 남겨 두었습니다.
+
+- 공개 주소: https://willind421-hub.github.io/twosome-reading-pass/
