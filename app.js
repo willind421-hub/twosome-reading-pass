@@ -61,7 +61,20 @@ function resetPayment() {
 }
 payment.addEventListener("cancel", resetPayment);
 
+const preview = $("#ticketPreview");
+const ticket = $("#ticket");
+const ticketPosition = ticket.nextElementSibling;
+$("#viewTicket").addEventListener("click", () => {
+  preview.append(ticket);
+  preview.showModal();
+  preview.scrollTop = 0;
+});
+preview.addEventListener("close", () => {
+  if (!preview.open) ticketPosition.before(ticket);
+});
+
 function show(n, push = true) {
+  preview.close();
   resetPayment();
   document.querySelectorAll(".screen").forEach((s) => { s.hidden = s.dataset.screen !== String(n); });
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });

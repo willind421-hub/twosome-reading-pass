@@ -124,11 +124,17 @@
       <p class="mono rail">RAILWAY <span>—✦—</span> ORBIT</p>
       <p>카운터에서 케이크와<br>헤일메리 책갈피를 함께 받아요.</p>
     </article>
-    <button class="cta" data-go="3">탑승권 다시 보기</button>
+    <button class="cta" id="viewTicket" aria-haspopup="dialog" aria-controls="ticketPreview">탑승권 다시 보기</button>
   </section>
 
   <p class="credit">《프로젝트 헤일메리》 × 투썸플레이스 독서 캠페인 · 미디어디자인 수업용 가상 협업 시안 · 김민섭 · 김범수</p>
 </div>
+<dialog id="ticketPreview" aria-labelledby="previewTitle">
+  <form method="dialog" class="top">
+    <strong id="previewTitle">디지털 탑승권</strong>
+    <button class="pill" autofocus>닫기 ×</button>
+  </form>
+</dialog>
 <dialog id="payment" aria-labelledby="payStatus">
   <div class="pay-mark" aria-hidden="true"></div>
   <h2 id="payStatus" role="status">결제 중</h2>
