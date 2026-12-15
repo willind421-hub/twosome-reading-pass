@@ -62,14 +62,14 @@
       <label class="glass pay"><input type="radio" name="pay" value="토스페이"><span class="badge toss">toss</span>토스페이<i></i></label>
       <label class="glass pay"><input type="radio" name="pay" value="신용·체크카드"><span class="badge card" aria-hidden="true"></span>신용 · 체크카드<i></i></label>
     </div>
-    <p class="note">외부 간편결제 앱으로 연결되며, 완료 즉시 탑승권이 발급됩니다. (수업 시연: 실제 결제는 일어나지 않습니다)</p>
+    <p class="note">결제가 완료되면 탑승권이 자동으로 발급됩니다. 수업 시연용으로 실제 결제되지 않습니다.</p>
     <button class="cta" id="payBtn">7,200원 결제하고 탑승권 받기 →</button>
   </section>
 
   <!-- 03 디지털 탑승권 -->
   <section class="screen" data-screen="3" aria-label="03 디지털 탑승권" hidden>
     <header class="top">
-      <span class="brand">A TWOSOME PLACE</span>
+      <button class="pill back" data-go="2">← 주문 확인</button>
       <span class="step mono">03 / 04</span>
     </header>
     <p class="mono kicker">BOARDING CONFIRMED</p>
@@ -101,7 +101,7 @@
   <!-- 04 매장 길 안내 -->
   <section class="screen" data-screen="4" aria-label="04 매장 길 안내" hidden>
     <header class="top">
-      <span class="brand">A TWOSOME PLACE</span>
+      <button class="pill back" data-go="3">← 탑승권</button>
       <span class="step mono">04 / 04</span>
     </header>
     <p class="mono kicker">PICKUP ROUTE · 140 M</p>
@@ -129,6 +129,12 @@
 
   <p class="credit">《프로젝트 헤일메리》 × 투썸플레이스 독서 캠페인 · 미디어디자인 수업용 가상 협업 시안 · 김민섭 · 김범수</p>
 </div>
+<dialog id="payment" aria-labelledby="payStatus">
+  <div class="pay-mark" aria-hidden="true"></div>
+  <h2 id="payStatus" role="status">결제 중</h2>
+  <p id="payDetail"></p>
+  <small>시연용 · 실제 결제되지 않습니다</small>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

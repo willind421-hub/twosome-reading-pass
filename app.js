@@ -48,12 +48,29 @@ CAKES.forEach((c, i) => {
   chips.appendChild(b);
 });
 
+const payment = $("#payment");
+let payTimer;
+function resetPayment() {
+  clearTimeout(payTimer);
+  payment.close();
+  $("#payBtn").disabled = false;
+}
+payment.addEventListener("cancel", resetPayment);
+
 function show(n, push = true) {
+  resetPayment();
   document.querySelectorAll(".screen").forEach((s) => { s.hidden = s.dataset.screen !== String(n); });
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-  if (push) history.pushState({ n }, "", `#${n}`);
+  if (push) history.pushState({ n, from: history.state?.n }, "", `#${n}`);
 }
-document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.go))));
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
+  const target = Number(b.dataset.go);
+  if (target === history.state?.from) return history.back();
+  if (target < history.state?.n) {
+    history.replaceState({ n: target }, "", `#${target}`);
+    show(target, false);
+  } else show(target);
+}));
 window.addEventListener("popstate", (e) => show((e.state && e.state.n) || Number(location.hash.slice(1)) || 1, false));
 
 document.querySelectorAll('input[name="pay"]').forEach((r) => {
@@ -62,10 +79,16 @@ document.querySelectorAll('input[name="pay"]').forEach((r) => {
 });
 
 $("#payBtn").addEventListener("click", () => {
-  const btn = $("#payBtn");
-  btn.disabled = true;
-  btn.textContent = `${state.pay}로 연결 중…`;
-  setTimeout(() => { btn.disabled = false; state.paid = true; save(); renderCake(false); show(3); }, 900);
+  $("#payBtn").disabled = true;
+  payment.classList.remove("done");
+  $("#payStatus").textContent = "결제 중";
+  $("#payDetail").textContent = `${state.pay} · ${won(CAKES[state.cake].price)}`;
+  payment.showModal();
+  payTimer = setTimeout(() => {
+    payment.classList.add("done");
+    $("#payStatus").textContent = "결제 완료";
+    payTimer = setTimeout(() => { state.paid = true; save(); show(3); }, 1200);
+  }, 1500);
 });
 
 $("#saveBtn").addEventListener("click", async () => {
@@ -79,4 +102,4 @@ $("#saveBtn").addEventListener("click", async () => {
 renderCake(false);
 const start = Number(location.hash.slice(1));
 show(start >= 1 && start <= 4 ? start : 1, false);
-history.replaceState({ n: start >= 1 && start <= 4 ? start : 1 }, "");
+history.replaceState({ ...history.state, n: start >= 1 && start <= 4 ? start : 1 }, "");

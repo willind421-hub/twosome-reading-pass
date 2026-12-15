@@ -99,6 +99,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 04 */
 .map { position: relative; padding: 12px; }
+.glass.map, .glass.hint {
+  background: rgba(5, 7, 15, .16);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 4px #05070f;
+}
+.map-foot { background: rgba(5, 7, 15, .56); }
+.map .route { filter: drop-shadow(0 1px 2px #05070f); }
+#payment {
+  width: min(320px, 88vw); padding: 34px 16px;
+  border: 1px solid var(--line); border-radius: 24px;
+  background: rgba(11, 14, 26, .94); color: var(--ink); text-align: center;
+}
+#payment::backdrop { background: rgba(5, 7, 15, .7); backdrop-filter: blur(8px); }
+#payStatus { margin: 18px 0 6px; font-size: 23px; }
+#payDetail { margin: 0 0 20px; }
+#payment small { color: var(--dim); }
+.pay-mark {
+  margin: auto; width: 54px; height: 54px; border-radius: 50%;
+  border: 3px solid var(--line); border-top-color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #payment:not(.done) .pay-mark { animation: pay-spin .85s linear infinite; }
+}
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+.done .pay-mark { background: var(--paper); display: grid; place-items: center; }
+.done .pay-mark::after {
+  content: ""; width: 10px; height: 21px; border: solid var(--navy);
+  border-width: 0 3px 3px 0; transform: translateY(-3px) rotate(45deg);
+}
 .map svg { width: 100%; display: block; }
 .ring { fill: none; stroke: rgba(255, 255, 255, .2); }
 .grid { stroke: rgba(255, 255, 255, .14); fill: none; }
