@@ -38,8 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .orbit { position: absolute; inset: 4%; width: 92%; height: 92%; fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: .8; }
 .orbit .faint { stroke: rgba(255, 255, 255, .12); }
 .lens-tag { position: absolute; top: 2%; left: 50%; transform: translateX(-50%); font-size: 10.5px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: rgba(10, 12, 24, .4); white-space: nowrap; z-index: 2; }
-.cake-hero { position: relative; width: 74%; max-height: 74%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)); transition: opacity .25s, transform .35s; }
-.cake-hero.swap { opacity: 0; transform: scale(.94) rotate(-2deg); }
+.cake-hero { position: relative; width: 74%; max-height: 74%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)); }
 .card-cake { padding: 16px 18px; }
 .card-cake .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card-cake h1 { font-size: 24px; margin: 0; font-weight: 900; }
@@ -146,4 +145,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hint p:last-child { margin: 4px 0 0; font-size: 14.5px; line-height: 1.55; }
 
 .credit { color: rgba(242, 243, 248, .38); font-size: 10.5px; text-align: center; margin: 22px 0 0; line-height: 1.5; }
-@media (prefers-reduced-motion: reduce) { .screen, .route, .cake-hero { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .screen, .route { animation: none; transition: none; } }

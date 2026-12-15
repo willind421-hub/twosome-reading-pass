@@ -17,26 +17,30 @@ const state = { cake: 0, pay: "카카오페이" };
 try { Object.assign(state, JSON.parse(sessionStorage.getItem("hm-order") || "{}")); } catch {}
 const save = () => sessionStorage.setItem("hm-order", JSON.stringify(state));
 
-function renderCake(animate) {
+// 선택할 때 네트워크 응답을 기다리지 않도록 네 장을 미리 준비한다.
+const cakeImages = CAKES.map(({ img }) => {
+  const image = new Image();
+  image.src = img;
+  image.decode?.().catch(() => {});
+  return image;
+});
+
+function renderCake() {
   const c = CAKES[state.cake];
   const hero = $("#cakeHero");
-  const apply = () => {
-    hero.src = c.img; hero.alt = c.name;
-    $("#cakeGate").textContent = c.gate;
-    $("#cakeName").textContent = c.name;
-    $("#cakePrice").textContent = won(c.price);
-    $("#cakeDesc").textContent = c.desc;
-    $("#lensTag").textContent = `OPTICAL VIEW · 0${state.cake + 1}/0${CAKES.length}`;
-    $("#rcCake").textContent = `${c.name} (1조각)`;
-    $("#rcPrice").textContent = won(c.price);
-    $("#rcTotal").textContent = won(c.price);
-    $("#payBtn").textContent = `${won(c.price)} 결제하고 탑승권 받기 →`;
-    $("#ticketCake").src = c.img; $("#ticketCake").alt = c.name;
-    $("#stubLine").textContent = `${c.name} 1 · ${state.pay} 결제 완료`;
-    hero.classList.remove("swap");
-  };
+  hero.src = cakeImages[state.cake].src; hero.alt = c.name;
+  $("#cakeGate").textContent = c.gate;
+  $("#cakeName").textContent = c.name;
+  $("#cakePrice").textContent = won(c.price);
+  $("#cakeDesc").textContent = c.desc;
+  $("#lensTag").textContent = `OPTICAL VIEW · 0${state.cake + 1}/0${CAKES.length}`;
+  $("#rcCake").textContent = `${c.name} (1조각)`;
+  $("#rcPrice").textContent = won(c.price);
+  $("#rcTotal").textContent = won(c.price);
+  $("#payBtn").textContent = `${won(c.price)} 결제하고 탑승권 받기 →`;
+  $("#ticketCake").src = c.img; $("#ticketCake").alt = c.name;
+  $("#stubLine").textContent = `${c.name} 1 · ${state.pay} 결제 완료`;
   document.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", String(i === state.cake)));
-  if (animate) { hero.classList.add("swap"); setTimeout(apply, 180); } else apply();
 }
 
 const chips = $("#chips");
@@ -44,7 +48,7 @@ CAKES.forEach((c, i) => {
   const b = document.createElement("button");
   b.className = "chip"; b.type = "button";
   b.textContent = `0${i + 1} ${c.name}`;
-  b.addEventListener("click", () => { if (state.cake !== i) { state.cake = i; save(); renderCake(true); } });
+  b.addEventListener("click", () => { if (state.cake !== i) { state.cake = i; save(); renderCake(); } });
   chips.appendChild(b);
 });
 
@@ -75,7 +79,7 @@ window.addEventListener("popstate", (e) => show((e.state && e.state.n) || Number
 
 document.querySelectorAll('input[name="pay"]').forEach((r) => {
   r.checked = r.value === state.pay;
-  r.addEventListener("change", () => { state.pay = r.value; save(); renderCake(false); });
+  r.addEventListener("change", () => { state.pay = r.value; save(); renderCake(); });
 });
 
 $("#payBtn").addEventListener("click", () => {
@@ -99,7 +103,7 @@ $("#saveBtn").addEventListener("click", async () => {
   setTimeout(() => ($("#saveBtn").textContent = "탑승권 저장"), 1800);
 });
 
-renderCake(false);
+renderCake();
 const start = Number(location.hash.slice(1));
 show(start >= 1 && start <= 4 ? start : 1, false);
 history.replaceState({ ...history.state, n: start >= 1 && start <= 4 ? start : 1 }, "");
